@@ -1,7 +1,82 @@
+/* public/style.css */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: sans-serif;
-  color: #666;
-  background-color: #f1f1f1;
-  font-size: x-large;
-  margin: 1em;
+  margin: 0;
+  background: #f3f5f8;
+  color: #202c3c;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 760px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  margin-bottom: 4px;
+}
+
+.intro,
+.category {
+  color: #536175;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 28px;
+}
+
+.todo {
+  margin-bottom: 16px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #dce2e9;
+  border-radius: 10px;
+}
+
+.todo-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: #fff0cf;
+  color: #795309;
+  font-size: 0.9rem;
+}
+
+.finished .status {
+  background: #dff3e7;
+  color: #225e3c;
+}
+
+.finished h2 {
+  text-decoration: line-through;
+}
+
+.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.category {
+  margin-bottom: 0;
+  font-size: 0.9rem;
 }

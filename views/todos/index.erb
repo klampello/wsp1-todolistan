@@ -1,1 +1,27 @@
-<img src="/img/glhf.png">
+<h1>Min att-göra-lista</h1>
+
+<p class="intro">Här är dina uppgifter och deras kategorier.</p>
+
+<% if @todos.empty? %>
+  <p>Det finns inga uppgifter i listan ännu.</p>
+<% else %>
+  <ul class="todo-list">
+    <% @todos.each do |todo| %>
+      <li class="todo <%= todo['finished'] == 1 ? 'finished' : '' %>">
+        <div class="todo-heading">
+          <h2><%= Rack::Utils.escape_html(todo['title']) %></h2>
+
+          <span class="status">
+            <%= todo['finished'] == 1 ? 'Klar' : 'Ej klar' %>
+          </span>
+        </div>
+
+        <p class="description"><%= Rack::Utils.escape_html(todo['description']) %></p>
+
+        <p class="category">
+          Kategori: <%= Rack::Utils.escape_html(todo['category_name']) %>
+        </p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
