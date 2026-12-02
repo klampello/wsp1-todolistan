@@ -26,4 +26,16 @@ class App < Sinatra::Base
     ap @todos
     erb(:'todos/index')
   end
+
+  get '/todos/:id' do |id|
+    @todo = db.execute('SELECT todos.*, categories.name AS category_name
+                       FROM todos
+                       INNER JOIN categories ON todos.cat_id = categories.id
+                       WHERE todos.id = ?', [id]).first
+
+    halt 404, 'Uppgiften finns inte.' unless @todo
+
+    ap @todo
+    erb(:'todos/show')
+  end
 end

@@ -1,0 +1,20 @@
+<h1><%= Rack::Utils.escape_html(@todo['title']) %></h1>
+
+<div class="todo">
+  <h2>Beskrivning</h2>
+
+  <p class="description"><%= Rack::Utils.escape_html(@todo['description']) %></p>
+
+  <p class="category">
+    Kategori: <%= Rack::Utils.escape_html(@todo['category_name']) %>
+  </p>
+
+  <p>
+    Status:
+    <span class="status">
+      <%= @todo['finished'] == '1' ? 'Klar' : 'Ej klar' %>
+    </span>
+  </p>
+</div>
+
+<a href="/todos">Tillbaka till listan</a>
